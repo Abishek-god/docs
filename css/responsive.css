@@ -1,0 +1,94 @@
+@media (max-width: 1120px) {
+  .app-shell {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 14px;
+  }
+
+  .brand span:last-child,
+  .nav-list span,
+  .ghost-link span {
+    display: none;
+  }
+
+  .nav-list a,
+  .ghost-link {
+    justify-content: center;
+  }
+
+  .generator-grid,
+  .editor-layout,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-tools {
+    position: static;
+  }
+
+  .metric-grid,
+  .templates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    display: block;
+    padding: 12px;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    margin-bottom: 12px;
+  }
+
+  .brand span:last-child,
+  .nav-list span,
+  .ghost-link span {
+    display: inline;
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .topbar,
+  .preview-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .field-row,
+  .metric-grid,
+  .templates-grid,
+  .template-strip,
+  .tool-list,
+  .quick-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-block h3 {
+    font-size: 1.45rem;
+  }
+
+  .stat-block {
+    grid-template-columns: 1fr;
+  }
+
+  .document-preview,
+  .editor-canvas-wrap {
+    min-height: auto;
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workspace | Document Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">AW</span>
+        <span>AI Workspace</span>
+      </a>
+      <nav class="nav-list">
+        <a class="active" href="index.html"><i data-lucide="sparkles"></i><span>Generate</span></a>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="editor.html"><i data-lucide="file-pen-line"></i><span>Editor</span></a>
+        <a href="templates.html"><i data-lucide="panels-top-left"></i><span>Templates</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="ghost-link" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+        <a class="ghost-link" href="signup.html"><i data-lucide="user-plus"></i><span>Sign up</span></a>
+      </div>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">NVIDIA + Supabase ready</p>
+          <h1>Generate beautiful AI documents</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="secondary-button" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+          <a class="secondary-button" href="signup.html"><i data-lucide="user-plus"></i><span>Sign up</span></a>
+          <a class="icon-button" href="templates.html" aria-label="Templates" title="Templates"><i data-lucide="gallery-horizontal-end"></i></a>
+          <a class="primary-button" href="dashboard.html"><i data-lucide="rocket"></i><span>Open Workspace</span></a>
+        </div>
+      </header>
+
+      <section class="generator-grid">
+        <form id="generateForm" class="generator-panel glass-panel">
+          <div class="section-heading">
+            <span class="pill">AI Composer</span>
+            <h2>Document brief</h2>
+          </div>
+          <label>
+            <span>Topic</span>
+            <input id="topicInput" name="topic" type="text" value="Future of AI-powered enterprise workflows" maxlength="160" required>
+          </label>
+          <div class="field-row">
+            <label>
+              <span>Theme</span>
+              <select id="styleInput" name="style">
+                <option value="modern">Modern</option>
+                <option value="corporate">Corporate</option>
+                <option value="futuristic">Futuristic</option>
+                <option value="minimal">Minimal</option>
+                <option value="startup">Startup</option>
+                <option value="academic">Academic</option>
+              </select>
+            </label>
+            <label>
+              <span>Pages</span>
+              <input id="pagesInput" name="pages" type="number" min="1" max="20" value="5">
+            </label>
+          </div>
+          <label>
+            <span>Tone</span>
+            <select id="toneInput" name="tone">
+              <option value="professional">Professional</option>
+              <option value="executive">Executive</option>
+              <option value="visionary">Visionary</option>
+              <option value="academic">Academic</option>
+              <option value="persuasive">Persuasive</option>
+            </select>
+          </label>
+          <button class="primary-button wide" type="submit">
+            <i data-lucide="wand-sparkles"></i>
+            <span>Generate Document</span>
+          </button>
+          <div class="quick-tools">
+            <button type="button" data-template="startup"><i data-lucide="presentation"></i><span>Pitch</span></button>
+            <button type="button" data-template="academic"><i data-lucide="book-open-check"></i><span>Research</span></button>
+            <button type="button" data-template="corporate"><i data-lucide="briefcase-business"></i><span>Report</span></button>
+          </div>
+        </form>
+
+        <section class="document-preview glass-panel">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Live document</p>
+              <h2 id="previewTitle">Future of AI-Powered Enterprise Workflows</h2>
+            </div>
+            <div class="export-actions">
+              <button class="icon-button" data-export="pdf" aria-label="Export PDF" title="Export PDF"><i data-lucide="file-down"></i></button>
+              <button class="icon-button" data-export="docx" aria-label="Export DOCX" title="Export DOCX"><i data-lucide="file-text"></i></button>
+              <button class="icon-button" data-export="pptx" aria-label="Export PPTX" title="Export PPTX"><i data-lucide="monitor-down"></i></button>
+            </div>
+          </div>
+          <div id="documentCanvas" class="document-canvas">
+            <article class="doc-block hero-block">
+              <span>Modern Intelligence Brief</span>
+              <h3>Future of AI-Powered Enterprise Workflows</h3>
+              <p>A polished strategy narrative with writing, analytics, imagery, and export-ready structure.</p>
+            </article>
+            <article class="doc-block">
+              <h3>Executive Context</h3>
+              <p>Generate a document to replace this preview with structured sections, charts, statistics, and AI image prompts.</p>
+            </article>
+            <div class="doc-block chart-card">
+              <h3>Workspace Maturity Curve</h3>
+              <canvas id="homePreviewChart" height="180"></canvas>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

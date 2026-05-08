@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workspace | Design Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="editor" class="creative-editor">
+  <div class="design-shell">
+    <header class="design-topbar glass-panel">
+      <div class="design-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>AI Workspace</span></a>
+        <div class="document-name">
+          <span class="eyebrow">Canva-style document studio</span>
+          <h1 id="editorTitle">Untitled AI document</h1>
+        </div>
+      </div>
+
+      <div class="design-toolbar" aria-label="Editor toolbar">
+        <button class="tool-icon" type="button" title="Undo" aria-label="Undo"><i data-lucide="undo-2"></i></button>
+        <button class="tool-icon" type="button" title="Redo" aria-label="Redo"><i data-lucide="redo-2"></i></button>
+        <span class="toolbar-divider"></span>
+        <label class="zoom-control">
+          <i data-lucide="zoom-in"></i>
+          <input id="zoomSlider" type="range" min="70" max="130" value="100">
+          <span id="zoomLabel">100%</span>
+        </label>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="secondary-button" id="syncButton" type="button"><i data-lucide="radio"></i><span>Realtime</span></button>
+        <button class="icon-button" data-export="pdf" aria-label="Export PDF" title="Export PDF"><i data-lucide="file-down"></i></button>
+        <button class="icon-button" data-export="docx" aria-label="Export DOCX" title="Export DOCX"><i data-lucide="file-text"></i></button>
+        <button class="icon-button" data-export="pptx" aria-label="Export PPTX" title="Export PPTX"><i data-lucide="monitor-down"></i></button>
+      </div>
+    </header>
+
+    <main class="design-workspace">
+      <aside class="tool-rail glass-panel" aria-label="Editor tools">
+        <a class="rail-button" href="dashboard.html" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></a>
+        <button class="rail-button active" type="button" data-studio-panel="ai" title="AI"><i data-lucide="sparkles"></i><span>AI</span></button>
+        <button class="rail-button" type="button" data-studio-panel="templates" title="Templates"><i data-lucide="panels-top-left"></i><span>Templates</span></button>
+        <button class="rail-button" type="button" data-studio-panel="elements" title="Elements"><i data-lucide="shapes"></i><span>Elements</span></button>
+        <button class="rail-button" type="button" data-studio-panel="text" title="Text"><i data-lucide="type"></i><span>Text</span></button>
+        <button class="rail-button" type="button" data-studio-panel="charts" title="Charts"><i data-lucide="chart-column"></i><span>Charts</span></button>
+        <a class="rail-button" href="login.html" title="Login"><i data-lucide="log-in"></i><span>Login</span></a>
+      </aside>
+
+      <aside class="asset-panel glass-panel">
+        <section class="studio-panel active" data-panel-content="ai">
+          <div class="section-heading">
+            <span class="pill">AI generator</span>
+            <h2>Create from prompt</h2>
+          </div>
+          <form id="editorGenerateForm" class="studio-form">
+            <label>
+              <span>Topic</span>
+              <input name="topic" id="editorTopic" value="Autonomous AI workspaces for product teams" required>
+            </label>
+            <div class="studio-fields">
+              <label>
+                <span>Theme</span>
+                <select name="style" id="editorStyle">
+                  <option value="modern">Modern</option>
+                  <option value="corporate">Corporate</option>
+                  <option value="futuristic">Futuristic</option>
+                  <option value="minimal">Minimal</option>
+                  <option value="startup">Startup</option>
+                  <option value="academic">Academic</option>
+                </select>
+              </label>
+              <label>
+                <span>Pages</span>
+                <input name="pages" id="editorPages" type="number" min="1" max="20" value="5">
+              </label>
+            </div>
+            <label>
+              <span>Tone</span>
+              <select name="tone" id="editorTone">
+                <option value="professional">Professional</option>
+                <option value="executive">Executive</option>
+                <option value="visionary">Visionary</option>
+                <option value="academic">Academic</option>
+              </select>
+            </label>
+            <button class="primary-button wide" type="submit"><i data-lucide="wand-sparkles"></i><span>Generate design</span></button>
+          </form>
+        </section>
+
+        <section class="studio-panel" data-panel-content="templates">
+          <div class="section-heading">
+            <span class="pill">Layouts</span>
+            <h2>Document templates</h2>
+          </div>
+          <div class="design-template-list">
+            <button type="button" data-studio-theme="modern"><span style="background:#8b5cf6"></span><strong>Modern report</strong></button>
+            <button type="button" data-studio-theme="startup"><span style="background:#fb7185"></span><strong>Startup pitch</strong></button>
+            <button type="button" data-studio-theme="academic"><span style="background:#a3e635"></span><strong>Research brief</strong></button>
+            <button type="button" data-studio-theme="futuristic"><span style="background:#22d3ee"></span><strong>Futuristic deck</strong></button>
+          </div>
+        </section>
+
+        <section class="studio-panel" data-panel-content="elements">
+          <div class="section-heading">
+            <span class="pill">Blocks</span>
+            <h2>Add content</h2>
+          </div>
+          <div class="block-palette canva-palette">
+            <button type="button" data-add-block="paragraph"><i data-lucide="pilcrow"></i><span>Paragraph</span></button>
+            <button type="button" data-add-block="bullets"><i data-lucide="list-checks"></i><span>Bullets</span></button>
+            <button type="button" data-add-block="chart"><i data-lucide="chart-column"></i><span>Chart</span></button>
+            <button type="button" data-add-block="image"><i data-lucide="image-plus"></i><span>Image</span></button>
+          </div>
+        </section>
+
+        <section class="studio-panel" data-panel-content="text">
+          <div class="section-heading">
+            <span class="pill">Text styles</span>
+            <h2>Quick text</h2>
+          </div>
+          <div class="text-preset-list">
+            <button type="button" data-add-block="paragraph"><strong>Heading + body</strong><span>Structured section</span></button>
+            <button type="button" data-add-block="bullets"><strong>Checklist</strong><span>Bulleted insights</span></button>
+            <button type="button" data-add-block="paragraph"><strong>Callout</strong><span>Focused narrative card</span></button>
+          </div>
+        </section>
+
+        <section class="studio-panel" data-panel-content="charts">
+          <div class="section-heading">
+            <span class="pill">Analytics</span>
+            <h2>Chart blocks</h2>
+          </div>
+          <div class="chart-preset-list">
+            <button type="button" data-add-chart="bar"><i data-lucide="chart-column"></i><span>Bar chart</span></button>
+            <button type="button" data-add-chart="line"><i data-lucide="chart-line"></i><span>Line chart</span></button>
+            <button type="button" data-add-chart="pie"><i data-lucide="chart-pie"></i><span>Pie chart</span></button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="canvas-stage">
+        <div class="page-strip">
+          <button class="page-chip active" type="button">Page 1</button>
+          <button class="page-chip" type="button" data-add-block="paragraph"><i data-lucide="plus"></i><span>Add page</span></button>
+        </div>
+        <div class="artboard-shell" id="artboardShell">
+          <div class="artboard">
+            <div id="editorCanvas" class="document-canvas editable"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-panel glass-panel">
+        <div class="section-heading">
+          <span class="pill">Inspector</span>
+          <h2>Design controls</h2>
+        </div>
+        <div class="inspector-group">
+          <span>Theme</span>
+          <div class="swatch-row">
+            <button type="button" data-studio-theme="modern" style="--swatch:#8b5cf6" aria-label="Modern theme"></button>
+            <button type="button" data-studio-theme="corporate" style="--swatch:#0ea5e9" aria-label="Corporate theme"></button>
+            <button type="button" data-studio-theme="futuristic" style="--swatch:#22d3ee" aria-label="Futuristic theme"></button>
+            <button type="button" data-studio-theme="startup" style="--swatch:#fb7185" aria-label="Startup theme"></button>
+            <button type="button" data-studio-theme="academic" style="--swatch:#a3e635" aria-label="Academic theme"></button>
+          </div>
+        </div>
+        <div class="inspector-group">
+          <span>Selected block</span>
+          <strong id="selectedBlockName">Document</strong>
+          <p id="selectedBlockHint">Click any block on the artboard to edit it directly.</p>
+        </div>
+        <div class="inspector-group compact-stats">
+          <div><strong id="inspectorBlockCount">0</strong><span>Blocks</span></div>
+          <div><strong id="inspectorChartCount">0</strong><span>Charts</span></div>
+          <div><strong id="inspectorImageCount">0</strong><span>Images</span></div>
+        </div>
+        <div class="inspector-actions">
+          <button class="secondary-button wide" type="button" data-add-block="image"><i data-lucide="image-plus"></i><span>Add image</span></button>
+          <button class="secondary-button wide" type="button" data-add-block="chart"><i data-lucide="chart-column"></i><span>Add chart</span></button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

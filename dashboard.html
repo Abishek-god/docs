@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workspace | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>AI Workspace</span></a>
+      <nav class="nav-list">
+        <a href="index.html"><i data-lucide="sparkles"></i><span>Generate</span></a>
+        <a class="active" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="editor.html"><i data-lucide="file-pen-line"></i><span>Editor</span></a>
+        <a href="templates.html"><i data-lucide="panels-top-left"></i><span>Templates</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="ghost-link" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+        <a class="ghost-link" href="signup.html"><i data-lucide="user-plus"></i><span>Sign up</span></a>
+      </div>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Workspace command center</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="secondary-button" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+          <a class="primary-button" href="index.html"><i data-lucide="plus"></i><span>New document</span></a>
+        </div>
+      </header>
+
+      <section class="metric-grid">
+        <div class="metric-card glass-panel">
+          <i data-lucide="files"></i>
+          <span>Documents</span>
+          <strong id="metricDocuments">0</strong>
+        </div>
+        <div class="metric-card glass-panel">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <span>Charts</span>
+          <strong id="metricCharts">0</strong>
+        </div>
+        <div class="metric-card glass-panel">
+          <i data-lucide="image"></i>
+          <span>Image prompts</span>
+          <strong id="metricImages">0</strong>
+        </div>
+        <div class="metric-card glass-panel">
+          <i data-lucide="download"></i>
+          <span>Exports</span>
+          <strong id="metricExports">0</strong>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="glass-panel dashboard-section">
+          <div class="section-heading inline">
+            <h2>Recent documents</h2>
+            <a href="editor.html">Open editor</a>
+          </div>
+          <div id="recentDocuments" class="recent-list"></div>
+        </div>
+        <div class="glass-panel dashboard-section">
+          <div class="section-heading inline">
+            <h2>AI tools</h2>
+            <span class="pill">Ready</span>
+          </div>
+          <div class="tool-list">
+            <button><i data-lucide="pen-line"></i><span>Writing assistant</span></button>
+            <button><i data-lucide="palette"></i><span>Design refiner</span></button>
+            <button><i data-lucide="bar-chart-3"></i><span>Chart generator</span></button>
+            <button><i data-lucide="users-round"></i><span>Collaboration</span></button>
+          </div>
+        </div>
+        <div class="glass-panel dashboard-section">
+          <div class="section-heading inline">
+            <h2>Templates</h2>
+            <a href="templates.html">Browse</a>
+          </div>
+          <div id="dashboardTemplates" class="template-strip"></div>
+        </div>
+        <div class="glass-panel dashboard-section">
+          <div class="section-heading inline">
+            <h2>Export history</h2>
+            <span class="pill">PDF DOCX PPTX</span>
+          </div>
+          <div id="exportHistory" class="recent-list compact"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/workspace.js"></script>
+</body>
+</html>

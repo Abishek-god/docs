@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workspace | Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="templates">
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>AI Workspace</span></a>
+      <nav class="nav-list">
+        <a href="index.html"><i data-lucide="sparkles"></i><span>Generate</span></a>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="editor.html"><i data-lucide="file-pen-line"></i><span>Editor</span></a>
+        <a class="active" href="templates.html"><i data-lucide="panels-top-left"></i><span>Templates</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="ghost-link" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+        <a class="ghost-link" href="signup.html"><i data-lucide="user-plus"></i><span>Sign up</span></a>
+      </div>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Design systems</p>
+          <h1>Templates</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="secondary-button" href="login.html"><i data-lucide="log-in"></i><span>Login</span></a>
+          <a class="secondary-button" href="signup.html"><i data-lucide="user-plus"></i><span>Sign up</span></a>
+          <a class="primary-button" href="index.html"><i data-lucide="wand-sparkles"></i><span>Use template</span></a>
+        </div>
+      </header>
+
+      <section id="templateGrid" class="templates-grid"></section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/templates.js"></script>
+</body>
+</html>
